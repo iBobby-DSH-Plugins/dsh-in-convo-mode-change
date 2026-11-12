@@ -6,7 +6,7 @@ Prebuilt JavaScript is committed, so installation does not require a local build
 
 ## Compatibility
 
-Verified: DSH 0.2.2-rc.1 (source review and automated checks); Desktop testing has not been completed.
+Verified: DSH 0.2.2-rc.2 (source review, target SDK checks and Web acceptance with all 14 local plugins). Web checks covered a busy-session queued switch committed after the active Turn ended, preserved Session identity, and restored Standard tools after leaving research mode. Desktop interaction and online model/provider accounts have not been tested.
 
 ## Install
 

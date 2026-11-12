@@ -42,3 +42,7 @@ Host and Client tests mock their services. The locked development dependencies i
 Use Node 22.19+ on the Node 22 line or Node 24.11+ to run the pinned build tools, and the packageManager version in package.json. `pnpm typecheck` checks Host and Client separately; `pnpm build:runtime` regenerates committed `lib/` JS/maps. Edit `src/`, never generated `lib/`.
 
 `pnpm test` rebuilds a temporary candidate before running the regressions. `pnpm check:dist` independently rebuilds, compares the complete generated set, packs it and checks tarball installation/Host load and Client registration. `pnpm check` combines typecheck, tests and distribution checks using one candidate build. These checks do not change the working lib or a Desktop profile. Sources accompany maps; installation uses committed JS and has no compiler lifecycle hook.
+
+## DSH 0.2.2-rc.2 Web acceptance
+
+With all 14 local plugins loaded and a local scripted model, a preset choice made while the Session was busy remained queued. Its official selection event was committed after the active `turn/end`, and the Session ID was preserved. Leaving research for Standard restored `read`, `bash` and `subagent` in the actual adapter request. This validates the tested Web composition; Desktop interaction and online model/provider accounts remain untested.
