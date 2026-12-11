@@ -13,7 +13,7 @@ Verified: DSH 0.2.2-rc.2 (source review, target SDK checks and Web acceptance wi
 For Desktop, launch the app once, quit it, and run the command below with its bundled CLI.
 
 ```sh
-dsh plugin --profile desktop add "git+https://github.com/iBobbyTS/dsh-in-convo-mode-change.git"
+dsh plugin --profile desktop add "git+https://github.com/iBobby-DSH-Plugins/dsh-in-convo-mode-change.git"
 ```
 
 For a standalone Web profile, replace `desktop` with `web`. Restart the corresponding DSH process and reload its UI.
