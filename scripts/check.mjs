@@ -86,7 +86,7 @@ try {
      runInNewContext(readFileSync(join(unpacked, 'lib/client.js'), 'utf8'), { window: { __ModuleLoader__: { load(value) { registration = value } } } })
      assert.equal(registration?.id, pkg.name)
      assert.equal(typeof registration.factory, 'function')
-     // DSH 0.2.2-rc.1 platform modules consumed here. Primitives are a shell
+     // DSH 0.3.0-rc.1 platform modules consumed here. Primitives are a shell
      // facade: this checks factory loading, not UI mounting or interaction.
      const nativeModules = new Set(["react", "@deepseek-ai/dsh-client-ui-primitives"])
      const requireInstalled = createRequire(join(installed, 'package.json'))

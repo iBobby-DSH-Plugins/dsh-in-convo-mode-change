@@ -1,4 +1,4 @@
-// Narrow maintenance/command boundary consumed from DSH 0.2.2-rc.1.
+// Narrow maintenance/command boundary consumed from DSH 0.3.0-rc.1.
 type Result = { kind: string; text: string }
 interface Agent {
   id: string

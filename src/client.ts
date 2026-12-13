@@ -6,7 +6,7 @@ import { primitives } from './client-contract.js'
     var PresetIcon = primitives.IconAgentPresetOutlineRegular
     var ChevronIcon = primitives.IconChevronDownOutlineRegular
     var WarningIcon = primitives.IconWarningOutlineRegular
-    var BUILTIN: Record<string, string> = { standard: 'Standard', ptc: 'Ptc', minimal: 'Minimal', cordis: 'Cordis' }
+    var BUILTIN: Record<string, string> = { standard: 'Standard', chat: 'Chat', ptc: 'Ptc', minimal: 'Minimal', cordis: 'Cordis' }
     var CSS = [
       '.dcm-root { min-width: 54px; max-width: 100%; }',
       '.dcm-trigger { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: min(100%, 240px); min-height: 28px; padding: 0 8px; border: none; border-radius: var(--dsw-radius-sm); background: transparent; color: var(--dsw-alias-label-primary); font-size: 13px; line-height: 20px; font-weight: 500; white-space: nowrap; cursor: pointer; }',
@@ -162,7 +162,9 @@ var state: State = {
         React.useEffect(function () {
           if (state.pendingBySession[props.sessionId] === current) setPending(props.sessionId, null)
         }, [props.sessionId, current])
-        if (current === undefined) return null
+        // While the composer offers the native selector, leave it as the only entry.
+        if (current === undefined || (entry?.projectionValues?.sessionListMetadata?.blank === false &&
+            entry.projectionValues.agentPresetSelectable === true)) return null
 
         var currentOption = snap.options.find(function (p) { return p.id === current })
         var label = presetText(currentOption || { id: current }).name

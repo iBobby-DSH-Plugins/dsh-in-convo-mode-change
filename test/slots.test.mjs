@@ -5,11 +5,26 @@
 // lower priority, which both avoids the collision and wins the cell
 // ("lowest renders").
 //
-// This test drives the REAL SlotCore from @deepseek-ai/dsh-client-ui-slots
+// This test drives the REAL SlotCore from @deepseek-ai/dsh-client-ui-slots/client
 // (a pure ESM module, no DOM), so it exercises the exact production registry.
 // Run from the plugin directory: node test/slots.test.mjs
 
-import { SlotCore } from "@deepseek-ai/dsh-client-ui-slots";
+import { readFileSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
+import { fileURLToPath } from 'node:url'
+import assert from 'node:assert/strict'
+
+// The published /client entry registers a browser factory. The package
+// root is a Host plugin and deliberately exports no SlotCore.
+let registration
+const bundle = fileURLToPath(import.meta.resolve('@deepseek-ai/dsh-client-ui-slots/client'))
+runInNewContext(readFileSync(bundle, 'utf8'), {
+  window: { __ModuleLoader__: { load: entry => { registration = entry } } },
+  queueMicrotask,
+})
+assert.equal(registration.id, '@deepseek-ai/dsh-client-ui-slots')
+const { SlotCore } = registration.factory(id => assert.fail('Unexpected dependency ' + id))
+
 
 let failures = 0;
 function check(label, condition, extra = "") {

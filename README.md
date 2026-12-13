@@ -1,12 +1,12 @@
 # dsh-in-convo-mode-change
 
-Switch an existing DeepSeek Harness conversation's Agent Preset from its header. Supports Standard, PTC, Minimal, Creator and configured custom presets, using DSH's native selector and failure Toasts.
+Switch an existing DeepSeek Harness conversation's Agent Preset from its header. Supports Standard, Chat, PTC, Minimal, Creator and configured custom presets, using DSH's native selector and failure Toasts.
 
 Prebuilt JavaScript is committed, so installation does not require a local build.
 
 ## Compatibility
 
-Verified: DSH 0.2.2-rc.2 (source review, target SDK checks and Web acceptance with all 14 local plugins). Web checks covered a busy-session queued switch committed after the active Turn ended, preserved Session identity, and restored Standard tools after leaving research mode. Desktop interaction and online model/provider accounts have not been tested.
+Verified: DSH 0.3.0-rc.1 (source review and automated checks). Desktop testing is still pending.
 
 ## Install
 
@@ -26,7 +26,7 @@ dsh plugin --profile desktop remove dsh-in-convo-mode-change
 
 ## Use and limits
 
-- Open the current conversation's header selector and choose a preset. No extra confirmation is required.
+- Use the native composer selector while the session allows it. Once that selector disappears, choose a preset in the conversation header.
 - A choice during an active Turn is queued. The current preset remains selected and a pending label stays visible until the Host confirms the change. A new choice replaces an unstarted queued request; choosing the active preset cancels that request.
 - Application waits for true Agent idleness, including earlier queued Turns. It does not interrupt the current Turn, and there is no forced timeout. A switch already applying completes before a newer choice can apply.
 - Unapplied requests live in Host memory. After a Host restart or plugin unload, select the desired preset again.

@@ -17,7 +17,7 @@ interface Remote {
 }
 export interface SessionProps {
  sessionId: string
- useSessions<T>(select: (state: { byId: Record<string, { projectionValues?: { agentPreset?: unknown }; running?: boolean }> }) => T): T
+ useSessions<T>(select: (state: { byId: Record<string, { projectionValues?: { agentPreset?: unknown; agentPresetSelectable?: boolean; sessionListMetadata?: { blank?: boolean } }; running?: boolean }> }) => T): T
 }
 export interface ClientContext {
  get(name: 'locale'): { bind(namespace: string): (key: string) => string; resolveText(text: { zh: string; en: string }): string; subscribe(fn: () => void): () => void; getSnapshot(): unknown }

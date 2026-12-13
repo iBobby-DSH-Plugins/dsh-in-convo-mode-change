@@ -24,7 +24,7 @@ Pending-request lifetime and user-visible scheduling limits are described in the
 
 ## Native UI
 
-The header uses DSH's official `Menu` from `@deepseek-ai/dsh-client-ui-primitives`, as the new-session `AgentPresetSeat` does. It supplies native rows, the selected checkmark, keyboard navigation, focus return, portal positioning, scrolling and macOS backing. Built-in labels follow DSH's selected UI language; custom metadata displays verbatim.
+When `sessionListMetadata.blank === false` and `agentPresetSelectable === true`, the native composer owns selection. Elsewhere the header uses DSH's official `Menu` from `@deepseek-ai/dsh-client-ui-primitives`, as the new-session `AgentPresetSeat` does. It supplies native rows, the selected checkmark, keyboard navigation, focus return, portal positioning, scrolling and macOS backing. Built-in labels follow DSH's selected UI language; custom metadata displays verbatim.
 
 ## Verification
 
@@ -35,7 +35,7 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-Host and Client tests mock their services. The locked development dependencies include the target release SlotCore, so the standard check also runs its real registry regression. Compatibility work must compare the target DSH maintenance, preset, command, forwarding and slot contracts. Report source checks, automated checks and running Desktop UI checks separately.
+Host and Client tests mock their services. The standard check loads the published `@deepseek-ai/dsh-client-ui-slots/client` browser factory to test the real SlotCore. Compatibility work must compare the target DSH maintenance, preset, command, forwarding and slot contracts. Report source checks, automated checks and running Desktop UI checks separately.
 
 ## Build and delivery
 

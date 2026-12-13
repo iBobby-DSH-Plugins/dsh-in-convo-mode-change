@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import { readFileSync } from 'node:fs'
 
-function makeClient({ language = 'zh', running = false, result = { ok: true, value: { result: { kind: 'success' } } }, roster } = {}) {
+function makeClient({ projection = {}, language = 'zh', running = false, result = { ok: true, value: { result: { kind: 'success' } } }, roster } = {}) {
   let bundle
   const calls = { commands: [], removed: [], localeChanges: 0 }
   const events = new Map()
@@ -11,14 +11,14 @@ function makeClient({ language = 'zh', running = false, result = { ok: true, val
   let revision = 0
   const locales = new Set()
   const dictionary = {
-    zh: { Standard: '标准模式', Ptc: 'PTC 模式', Minimal: '极简模式', Cordis: '创造模式' },
-    en: { Standard: 'Standard mode', Ptc: 'PTC mode', Minimal: 'Minimal mode', Cordis: 'Creator mode' },
+    zh: { Standard: '标准模式', Chat: '聊天模式', Ptc: 'PTC 模式', Minimal: '极简模式', Cordis: '创造模式' },
+    en: { Standard: 'Standard mode', Chat: 'Chat mode', Ptc: 'PTC mode', Minimal: 'Minimal mode', Cordis: 'Creator mode' },
   }
   const locale = {
     bind(name) {
       assert.equal(name, 'settings.agentPreset')
       return key => {
-        const match = /^preset(Standard|Ptc|Minimal|Cordis)(Name|Description)$/.exec(key)
+        const match = /^preset(Standard|Chat|Ptc|Minimal|Cordis)(Name|Description)$/.exec(key)
         return match
           ? match[2] === 'Name'
             ? dictionary[active][match[1]]
@@ -84,7 +84,7 @@ function makeClient({ language = 'zh', running = false, result = { ok: true, val
   calls.register()
   const render = () => calls.component({ sessionId: 'session-1',
     useSessions: fn => fn({ byId: { 'session-1': {
-      projectionValues: { agentPreset: 'ptc' }, running,
+      projectionValues: { agentPreset: 'ptc', ...projection }, running,
     } } }),
   })
   function find(node, match) {
@@ -251,4 +251,17 @@ test('a stale failure notification cannot clear a newer queued mode', async () =
   c.emit('api-session/error', 'session-1', '[convo-mode] Could not switch to ptc: old failure')
   assert.match(c.textOf(c.menu().props.anchor), /待切换：创造模式/)
   assert.equal(c.toast(), undefined)
+})
+
+test('a started conversation still selectable in the native composer has one picker', () => {
+  const sessionListMetadata = { blank: false }
+  assert.equal(makeClient({ projection: { sessionListMetadata, agentPresetSelectable: true } }).menu(), undefined)
+  assert.ok(makeClient({ projection: { sessionListMetadata, agentPresetSelectable: false } }).menu())
+})
+
+test('the built-in chat preset follows the native locale', () => {
+  const client = makeClient({ projection: { agentPreset: 'chat' } })
+  assert.match(client.textOf(client.menu().props.anchor), /聊天模式/)
+  client.setLocale('en')
+  assert.match(client.textOf(client.menu().props.anchor), /Chat mode/)
 })
