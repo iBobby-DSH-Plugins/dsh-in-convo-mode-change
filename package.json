@@ -18,7 +18,7 @@
     "src"
   ],
   "engines": {
-    "dsh": "0.3.0-rc.1"
+    "dsh": "0.3.0-rc.1 || 0.3.0-rc.2"
   },
   "dsh": {
     "bundle": {
@@ -56,7 +56,7 @@
   },
   "packageManager": "pnpm@10.28.2",
   "devDependencies": {
-    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2",
     "@types/node": "22.20.5",
     "@types/react": "19.3.2",
     "react": "19.3.1",
