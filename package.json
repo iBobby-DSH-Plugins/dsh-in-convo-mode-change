@@ -1,13 +1,15 @@
 {
   "name": "dsh-in-convo-mode-change",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Native DSH mode selector with queued, safe idle-boundary switching during active Turns.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "files": [
     "lib",
@@ -15,7 +17,9 @@
     "README.md",
     "LICENSE",
     "docs",
-    "src"
+    "src",
+    "locale/*.json",
+    "icon.svg"
   ],
   "engines": {
     "dsh": "0.3.0-rc.1 || 0.3.0-rc.2"

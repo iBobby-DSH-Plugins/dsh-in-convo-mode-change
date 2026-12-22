@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mode Switcher",
+    "description": "Switch agent modes from the chat header. Changes made during a task apply when idle."
+  }
+}
