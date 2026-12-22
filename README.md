@@ -37,4 +37,4 @@ dsh plugin --profile desktop remove dsh-in-convo-mode-change
 
 ## License
 
-MIT
+Original code, modifications, prompts and documentation by iBobby use [MITNC-1.0](LICENSE). [Upstream material from jiangr100/dsh-in-convo-mode-change](docs/THIRD_PARTY_NOTICES.md) retains its MIT license without MITNC restrictions.
