@@ -6,7 +6,7 @@ Prebuilt JavaScript is committed, so installation does not require a local build
 
 ## Compatibility
 
-Verified: DSH 0.3.0-rc.2 (source review and automated checks). Desktop testing is still pending.
+Verified: DSH 0.3.0-rc.4 (source review and automated checks). Desktop testing is still pending.
 
 ## Install
 
