@@ -1,40 +1,31 @@
-# dsh-in-convo-mode-change
+# 会话模式切换
 
-Switch an existing DeepSeek Harness conversation's Agent Preset from its header. Supports Standard, Chat, PTC, Minimal, Creator and configured custom presets, using DSH's native selector and failure Toasts.
+简体中文 · [English](https://github.com/iBobby-DSH-Plugins/dsh-in-convo-mode-change/blob/main/README.en.md)
 
-Prebuilt JavaScript is committed, so installation does not require a local build.
+在会话顶部切换 Agent 模式，保留当前工作区和对话记录。
 
-## Compatibility
+![从会话顶部切换模式](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-in-convo-mode-change/main/docs/images/mode-menu.webp)
 
-Verified: DSH 0.3.0-rc.4 (source review and automated checks). Desktop testing is still pending.
+已验证 DSH 0.3.0-rc.4 的源码、自动化检查及隔离 Web 加载，尚未在该版 Desktop 实测。
 
-## Install
+## 安装与使用
 
-For Desktop, launch the app once, quit it, and run the command below with its bundled CLI.
+在 DSH Desktop 的「插件 → 添加插件 → Git 仓库」中粘贴以下地址，安装后完全退出并重新打开 DSH。
 
-```sh
-dsh plugin --profile desktop add "git+https://github.com/iBobby-DSH-Plugins/dsh-in-convo-mode-change.git"
+```text
+https://github.com/iBobby-DSH-Plugins/dsh-in-convo-mode-change.git
 ```
 
-For a standalone Web profile, replace `desktop` with `web`. Restart the corresponding DSH process and reload its UI.
+点击会话顶部的模式名称，选择标准、聊天、PTC 或其他已配置的预设。
 
-To remove it:
+## 什么时候切换？
 
-```sh
-dsh plugin --profile desktop remove dsh-in-convo-mode-change
-```
+- 空闲时立即切换。忙碌时等当前任务和队列完成，不中断执行。
+- 待处理的选择以最后一次为准，重新选择当前模式可取消等待。重启后需重新选择。
+- 普通分叉会话支持切换，子代理会话不支持。旧工具调用的展示可能随模式变化。
 
-## Use and limits
+[切换机制](https://github.com/iBobby-DSH-Plugins/dsh-in-convo-mode-change/blob/main/docs/DEVELOPMENT.md)
 
-- Use the native composer selector while the session allows it. Once that selector disappears, choose a preset in the conversation header.
-- A choice during an active Turn is queued. The current preset remains selected and a pending label stays visible until the Host confirms the change. A new choice replaces an unstarted queued request; choosing the active preset cancels that request.
-- Application waits for true Agent idleness, including earlier queued Turns. It does not interrupt the current Turn, and there is no forced timeout. A switch already applying completes before a newer choice can apply.
-- Unapplied requests live in Host memory. After a Host restart or plugin unload, select the desired preset again.
-- Subagent-owned sessions (`origin: "subagent"`) cannot switch. Ordinary forks can, including older headers containing `parentSession`.
-- Switching preserves the session ID, workspace and transcript. Old tool calls can render differently after the tool catalog changes.
+## 来源与许可
 
-[Development, switching protocol and tests](docs/DEVELOPMENT.md)
-
-## License
-
-Original code, modifications, prompts and documentation by iBobby use [MITNC-1.0](LICENSE). [Upstream material from jiangr100/dsh-in-convo-mode-change](docs/THIRD_PARTY_NOTICES.md) retains its MIT license without MITNC restrictions.
+iBobby 的原创代码和文档采用 [MITNC-1.0](LICENSE)。[jiangr100/dsh-in-convo-mode-change 的上游内容](https://github.com/iBobby-DSH-Plugins/dsh-in-convo-mode-change/blob/main/docs/THIRD_PARTY_NOTICES.md)保留 MIT 许可，不受 MITNC 附加限制。
