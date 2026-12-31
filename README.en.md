@@ -6,7 +6,7 @@ Switch agent modes from the conversation header while keeping your workspace and
 
 ![Mode choices in the conversation header](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-in-convo-mode-change/main/docs/images/mode-menu.webp)
 
-DSH 0.4.0-rc.1 verified by source review, automated checks and isolated Web loading. Desktop testing on this version is pending.
+Verified with DSH 0.4.0-rc.2 through source review, automated checks and isolated Web loading. Desktop testing is pending.
 
 ## Install and use
 
